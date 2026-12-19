@@ -999,9 +999,10 @@ def latent8_absorbed_decode_attention(
         .contiguous()
     )
 
-    block_m = 32
-    block_n = 64 if n_tiles == 4 else 32
-    num_warps = 4 if n_tiles == 4 else 8
+    # Keep the widest decode tile within the SM120 shared-memory limit.
+    block_m = 32 if n_tiles == 4 else 16
+    block_n = 32
+    num_warps = 4
     num_stages = 1
 
     num_splits = plan_mla_decode_splits(num_reqs, max_query_len, block_m=block_m, num_heads=H)
