@@ -301,8 +301,8 @@ def _load_int4_g64_tile_128(
     Cache_u8,
     Scale_u8,
     c_offsets,      # [BLOCK_N] int64 byte offset in Cache_u8
-    s_offsets,      # [BLOCK_N] int64 byte offset in Scale_u8 (already + visit_idx*32)
-    quad_idx,       # 0..3 -> dims [quad*128 : quad*128 + 128] (2 groups of 64!)
+    s_offsets,      # [BLOCK_N] int64 byte offset in Scale_u8 (already + scale_off)
+    quad_idx,       # 0..3 -> dims [quad*128 : quad*128 + 128] (2 groups of 64)
     mask,           # [BLOCK_N] bool
     dtype: tl.constexpr,
 ):
@@ -335,7 +335,7 @@ def _load_int4_g128_tile_128(
     Scale_u8,
     c_offsets,      # [BLOCK_N] int64 byte offset in Cache_u8
     s_offsets,      # [BLOCK_N] int64 byte offset in Scale_u8 (already + scale_off)
-    quad_idx,       # 0..3 -> 1 group of 128 dims!
+    quad_idx,       # 0..3 -> 1 group of 128 dims
     mask,
     dtype: tl.constexpr,
 ):

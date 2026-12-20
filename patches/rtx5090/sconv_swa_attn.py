@@ -321,12 +321,7 @@ class InklingConvState(nn.Module, AttentionLayerBase):
             dtype=self._dtype,
         )
         text_cfg = vllm_config.model_config.hf_config.get_text_config()
-        ckv = getattr(text_cfg, "kv_compression", None)
-        has_compressed_kv = (
-            int(getattr(text_cfg, "mla_d_c", 0) or 0) == 512
-            and isinstance(ckv, dict)
-            and "int4" in str(ckv.get("kv_quant_mode", ""))
-        )
+        has_compressed_kv = bool(getattr(text_cfg, "latent_dims", None))
         base_bs = vllm_config.cache_config.block_size
         hit_align = max(base_bs * 16, 1024) if has_compressed_kv else base_bs
         return SconvStateManager.layer_config(
